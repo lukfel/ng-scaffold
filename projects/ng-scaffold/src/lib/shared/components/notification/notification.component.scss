@@ -42,6 +42,14 @@
     padding: var(--notification-padding-compact);
     outline: none !important;
     margin: 0 !important;
+
+    // Its text action is as dense as the padding around it
+    .lf-notification-content .lf-notification-action {
+      --mat-button-text-container-height: 28px;
+      --mat-button-text-horizontal-padding: 8px;
+      --mat-button-text-label-text-tracking: normal;
+      margin: -4px -8px -4px 8px;
+    }
   }
 
   &.primary {

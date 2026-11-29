@@ -1,6 +1,6 @@
 {
   "name": "ng-scaffold-app",
-  "version": "22.3.18",
+  "version": "22.3.19",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",

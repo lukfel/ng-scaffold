@@ -57,7 +57,7 @@
 
         @if (config.button; as button) {
           <button
-            mat-flat-button
+            [matButton]="config.compact ? 'text' : 'filled'"
             class="lf-notification-action"
             type="button"
             [class.align-self-end]="isMobile()"
