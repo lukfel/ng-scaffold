@@ -204,6 +204,16 @@ body {
 }
 ```
 
+### (Optional) Roboto Faces
+All Roboto weights (100, 300, 400, 500, 700) and their italics are included by default, and Angular preloads every face it finds. Limit them to the ones your app uses.
+
+```scss
+@use "@lukfel/ng-scaffold/styles" as lf with (
+  $roboto-weights: (400, 500, 700),
+  $roboto-italic: false
+);
+```
+
 ### (Optional) Material 2 Theming
 Material 2 is still supported through `lf.scaffold-theme-m2($theme)` and `lf.scaffold-colors-m2($theme, 'theme-class')`. Its theme map uses `primary`, `accent`, `warn` and `dark`, with palettes from `mat.m2-define-palette()`. Use one API or the other, not both.
 
