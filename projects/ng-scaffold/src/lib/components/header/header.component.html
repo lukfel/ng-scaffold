@@ -109,49 +109,19 @@
 <!-- header menu button -->
 <ng-template #menuButtonTemplate let-menuButton="menuButton" let-hideLabel="hideLabel">
   @if (menuButton) {
-    <!-- label button -->
-    @if (menuButton.label && !hideLabel) {
-      <button
-        mat-button
-        class="lf-header-menu-button"
-        [class.lf-header-menu-button-active]="isActive()(menuButton.id) && !menuButton.disabled"
-        [ngClass]="menuButton.cssClass"
-        [disabled]="menuButton.disabled"
-        (click)="buttonClicked(menuButton.id)"
-        [matMenuTriggerFor]="menuButton.menuButtons ? menu : null"
-        [aria-label]="menuButton.label || menuButton.tooltip"
-        [matTooltip]="menuButton.tooltip">
-        <!-- icon -->
-        @if (menuButton.matIcon) {
-          <mat-icon>
-            {{ menuButton.matIcon }}
-          </mat-icon>
-        } @else if (menuButton.svgIcon) {
-          <mat-icon [svgIcon]="menuButton.svgIcon"></mat-icon>
-        }
-        <!-- label -->
-        {{ menuButton.label }}
-      </button>
-      <!-- icon button -->
-    } @else if (menuButton.matIcon || menuButton.svgIcon) {
-      <button
-        mat-icon-button
-        class="lf-header-menu-button"
-        [ngClass]="menuButton.cssClass"
-        [disabled]="menuButton.disabled"
-        (click)="buttonClicked(menuButton.id)"
-        [matMenuTriggerFor]="menuButton.menuButtons ? menu : null"
-        [matTooltip]="menuButton.tooltip"
-        [aria-label]="menuButton.id || menuButton.tooltip">
-        <!-- icon -->
-        @if (menuButton.matIcon) {
-          <mat-icon>
-            {{ menuButton.matIcon }}
-          </mat-icon>
-        } @else if (menuButton.svgIcon) {
-          <mat-icon [svgIcon]="menuButton.svgIcon"></mat-icon>
-        }
-      </button>
+    <!-- label or icon button -->
+    @if ((menuButton.label && !hideLabel) || menuButton.matIcon || menuButton.svgIcon) {
+      @let showLabel = menuButton.label && !hideLabel;
+      <lf-button
+        [button]="menuButton"
+        [label]="showLabel ? undefined : ''"
+        [cssClass]="
+          showLabel && isActive()(menuButton.id) && !menuButton.disabled
+            ? 'lf-header-menu-button lf-header-menu-button-active'
+            : 'lf-header-menu-button'
+        "
+        [menu]="menuButton.menuButtons ? menu : null"
+        (buttonClick)="buttonClicked(menuButton.id)"></lf-button>
       <!-- img button -->
     } @else if (menuButton.imgIcon) {
       <img
@@ -197,24 +167,10 @@
         @for (button of menuButton.menuButtons; track button.id) {
           <!-- icon button -->
           @if (!button.label && (button.matIcon || button.svgIcon)) {
-            <button
-              mat-icon-button
-              class="lf-menu-icon-button"
-              [ngClass]="button.cssClass"
-              [disabled]="button.disabled"
-              (click)="buttonClicked(button.id)"
-              [matTooltip]="button.tooltip"
-              [aria-label]="button.id || button.tooltip"
-              tabindex="0">
-              <!-- icon -->
-              @if (button.matIcon) {
-                <mat-icon>
-                  {{ button.matIcon }}
-                </mat-icon>
-              } @else if (button.svgIcon) {
-                <mat-icon [svgIcon]="button.svgIcon"></mat-icon>
-              }
-            </button>
+            <lf-button
+              cssClass="lf-menu-icon-button"
+              [button]="button"
+              (buttonClick)="buttonClicked(button.id)"></lf-button>
           }
         }
       </div>

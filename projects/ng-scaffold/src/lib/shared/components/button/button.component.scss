@@ -1,0 +1,62 @@
+// The inner button takes the parent's layout, so classes and flex rules reach it as before
+:host {
+  display: contents;
+}
+
+// A width set on the host (e.g. w-100) reaches the button; an icon button keeps its fixed size
+.lf-button:not(.mat-mdc-icon-button) {
+  width: inherit;
+}
+
+// The spinner sits on any fill, so it takes the label colour
+.lf-button-spinner {
+  --mat-progress-spinner-active-indicator-color: currentColor;
+}
+
+// Both lines have to fit the fixed button height
+.lf-button-labels {
+  display: inline-flex;
+  flex-flow: column nowrap;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+
+.lf-button-sublabel {
+  font-size: 0.75em;
+  font-weight: normal;
+  opacity: 0.75;
+}
+
+// Only the inner corners, the seam and the icon half's min-width
+.lf-button-split {
+  display: inline-flex;
+  align-items: stretch;
+  width: inherit;
+
+  > .lf-button-flex {
+    flex: 1 1 auto;
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  > .lf-button-secondary {
+    flex: none;
+    min-width: 0;
+    padding: 0 8px;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+
+    .lf-button-secondary-icon {
+      margin: 0;
+    }
+  }
+
+  // The primary half's outline already draws the seam
+  > .mat-mdc-outlined-button.lf-button-secondary {
+    border-left-width: 0;
+  }
+
+  > .mat-mdc-unelevated-button.lf-button-secondary {
+    border-left: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  }
+}

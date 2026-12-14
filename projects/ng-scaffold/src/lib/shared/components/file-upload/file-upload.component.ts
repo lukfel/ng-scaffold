@@ -1,17 +1,15 @@
 import { Component, inject, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatTooltipModule } from '@angular/material/tooltip';
 import { ScaffoldLibraryConfig } from '../../../models';
 import { CONFIG } from '../../../scaffold.config';
+import { ButtonComponent } from '../button/button.component';
 import { Logger } from '../../../services';
 
 @Component({
   selector: 'lf-file-upload',
   templateUrl: './file-upload.component.html',
   styleUrls: ['./file-upload.component.scss'],
-  imports: [FormsModule, MatButtonModule, MatIconModule, MatTooltipModule],
+  imports: [ButtonComponent, FormsModule],
 })
 export class FileUploadComponent {
   public libraryConfig = inject<ScaffoldLibraryConfig>(CONFIG, { optional: true });

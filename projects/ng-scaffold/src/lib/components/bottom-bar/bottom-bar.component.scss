@@ -19,7 +19,8 @@
     display: flex;
     align-items: center;
 
-    .lf-bottom-bar-button {
+    // The button sits in lf-button's view, so the encapsulated selector would miss it
+    ::ng-deep .lf-bottom-bar-button {
       color: var(--color-accent) !important;
       background-color: var(--mat-sys-on-tertiary, white) !important;
     }

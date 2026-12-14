@@ -1,0 +1,82 @@
+@if (isSplit()) {
+  <div class="lf-button-split" role="group" [attr.aria-label]="buttonAriaLabel()">
+    <ng-container [ngTemplateOutlet]="buttonTemplate"></ng-container>
+    <button
+      class="lf-button-secondary"
+      type="button"
+      [matButton]="appearance()"
+      [color]="color()"
+      [disabled]="isDisabled() || loading()"
+      [style.color]="labelColor()"
+      [matTooltip]="secondaryTooltip()"
+      [matMenuTriggerFor]="secondaryMenu()"
+      [attr.aria-label]="secondaryTooltip()">
+      <mat-icon class="lf-button-secondary-icon">{{ secondaryIcon() }}</mat-icon>
+    </button>
+  </div>
+} @else {
+  <ng-container [ngTemplateOutlet]="buttonTemplate"></ng-container>
+}
+
+<ng-template #buttonTemplate>
+  @if (iconOnly()) {
+    <button
+      mat-icon-button
+      class="lf-button"
+      [ngClass]="classes()"
+      [color]="color()"
+      [type]="type()"
+      [attr.form]="form() ?? null"
+      [disabled]="isDisabled()"
+      [style.background-color]="backgroundColor()"
+      [style.color]="labelColor()"
+      [matTooltip]="buttonTooltip()"
+      [matMenuTriggerFor]="menu()"
+      [attr.aria-label]="buttonAriaLabel()"
+      (click)="click($event)">
+      @if (loading()) {
+        <mat-spinner class="lf-button-spinner" [diameter]="24"></mat-spinner>
+      } @else if (buttonMatIcon()) {
+        <mat-icon>{{ buttonMatIcon() }}</mat-icon>
+      } @else if (buttonSvgIcon()) {
+        <mat-icon [svgIcon]="buttonSvgIcon()!"></mat-icon>
+      }
+    </button>
+  } @else {
+    <button
+      class="lf-button"
+      [matButton]="appearance()"
+      [ngClass]="classes()"
+      [class.lf-button-flex]="isSplit()"
+      [color]="color()"
+      [type]="type()"
+      [attr.form]="form() ?? null"
+      [disabled]="isDisabled()"
+      [style.background-color]="backgroundColor()"
+      [style.color]="labelColor()"
+      [matTooltip]="buttonTooltip()"
+      [matMenuTriggerFor]="menu()"
+      [attr.aria-label]="buttonAriaLabel()"
+      (click)="click($event)">
+      <!-- A single root per branch, so Material still projects it into its icon slot -->
+      @if (loading()) {
+        <mat-spinner matButtonIcon class="lf-button-spinner" [diameter]="18"></mat-spinner>
+      } @else if (buttonMatIcon()) {
+        <mat-icon>{{ buttonMatIcon() }}</mat-icon>
+      } @else if (buttonSvgIcon()) {
+        <mat-icon [svgIcon]="buttonSvgIcon()!"></mat-icon>
+      }
+      @if (buttonSubLabel()) {
+        <span class="lf-button-labels">
+          <span class="lf-button-label">{{ buttonLabel() }}</span>
+          <span class="lf-button-sublabel">{{ buttonSubLabel() }}</span>
+        </span>
+      } @else {
+        {{ buttonLabel() }}
+      }
+      @if (matIconSuffix()) {
+        <mat-icon iconPositionEnd>{{ matIconSuffix() }}</mat-icon>
+      }
+    </button>
+  }
+</ng-template>

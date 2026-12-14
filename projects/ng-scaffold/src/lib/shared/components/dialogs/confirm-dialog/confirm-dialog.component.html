@@ -11,14 +11,14 @@
 
   <mat-dialog-actions align="end">
     @if (config.closeLabel) {
-      <button mat-button [mat-dialog-close]="false">
-        {{ config.closeLabel }}
-      </button>
+      <lf-button [label]="config.closeLabel" [mat-dialog-close]="false"></lf-button>
     }
     @if (config.confirmLabel) {
-      <button mat-button color="primary" [mat-dialog-close]="true">
-        {{ config.confirmLabel }}
-      </button>
+      <lf-button
+        color="primary"
+        [cssClass]="config.closeLabel ? 'ml-2' : undefined"
+        [label]="config.confirmLabel"
+        [mat-dialog-close]="true"></lf-button>
     }
   </mat-dialog-actions>
 }

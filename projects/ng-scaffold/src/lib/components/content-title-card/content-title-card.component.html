@@ -8,9 +8,10 @@
       [ngClass]="config.cssClass">
       <!-- back button -->
       @if (config.showBackButton && routeHistory().length > 0) {
-        <button mat-icon-button color="accent" (click)="backButtonClicked()">
-          <mat-icon>arrow_back_ios</mat-icon>
-        </button>
+        <lf-button
+          matIcon="arrow_back_ios"
+          color="accent"
+          (buttonClick)="backButtonClicked()"></lf-button>
       }
       <!-- spacer -->
       <div class="flex-auto"></div>

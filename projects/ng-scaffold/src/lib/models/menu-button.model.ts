@@ -6,6 +6,7 @@ export interface MenuButton extends Button {
 export interface Button {
   id: string;
   label?: string;
+  subLabel?: string;
   matIcon?: string;
   svgIcon?: string;
   tooltip?: string;

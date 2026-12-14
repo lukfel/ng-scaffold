@@ -1,16 +1,14 @@
 import { NgClass } from '@angular/common';
 import { Component, input, output } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
-import { MatTooltipModule } from '@angular/material/tooltip';
 import { BottomBarConfig, ScaffoldLibraryConfig } from '../../models';
+import { ButtonComponent } from '../../shared/components/button/button.component';
 
 @Component({
   selector: 'lf-bottom-bar',
   templateUrl: './bottom-bar.component.html',
   styleUrls: ['./bottom-bar.component.scss'],
-  imports: [MatButtonModule, MatIconModule, MatToolbarModule, MatTooltipModule, NgClass],
+  imports: [ButtonComponent, MatToolbarModule, NgClass],
 })
 export class BottomBarComponent {
   public readonly libraryConfig = input<ScaffoldLibraryConfig | null>(null);

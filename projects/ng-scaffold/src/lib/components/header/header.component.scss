@@ -4,11 +4,12 @@
   top: 0;
   height: var(--header-height);
 
-  .lf-header-menu-button {
+  // The button sits in lf-button's view, so the encapsulated selector would miss it
+  ::ng-deep .lf-header-menu-button {
     flex-shrink: 0;
     max-width: var(--header-menu-button-max-width);
 
-    ::ng-deep .mdc-button__label {
+    .mdc-button__label {
       overflow: hidden;
       text-overflow: ellipsis;
     }

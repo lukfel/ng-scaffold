@@ -8,27 +8,19 @@
     [disabled]="disabled()"
     (ngModelChange)="selectColor($event)" />
 
-  <button
-    mat-flat-button
-    class="lf-button"
-    type="button"
-    [color]="selectedColor() ? null : color()"
-    [style.background]="disabled() ? null : selectedColor()"
-    [style.color]="disabled() ? null : labelColor()"
-    [disabled]="disabled()"
-    (click)="colorPicker.click()"
-    [matTooltip]="tooltip()">
-    <!-- icon -->
-    @if (matIcon()) {
-      <mat-icon>
-        {{ matIcon() }}
-      </mat-icon>
-    }
-    <!-- @else if (svgIcon) {
+  <!-- @else if (svgIcon) {
     <mat-icon [svgIcon]="svgIcon"></mat-icon>
   } -->
-    {{ label() }}
-  </button>
+  <lf-button
+    appearance="filled"
+    [color]="selectedColor() ? null : color()"
+    [backgroundColor]="disabled() ? null : selectedColor()"
+    [labelColor]="disabled() ? null : labelColor()"
+    [disabled]="disabled()"
+    [label]="label()"
+    [matIcon]="matIcon()"
+    [tooltip]="tooltip()"
+    (buttonClick)="colorPicker.click()"></lf-button>
 } @else {
   <input
     style="width: 36px; height: 36px"

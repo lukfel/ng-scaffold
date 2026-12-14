@@ -29,25 +29,11 @@
     }
     <!-- action -->
     @if (config.button) {
-      <button
-        mat-button
-        class="mt-4"
-        type="button"
+      <lf-button
+        cssClass="mt-4"
         color="accent"
-        [ngClass]="config.button.cssClass"
-        [disabled]="config.button.disabled"
-        (click)="buttonClickEvent.emit()"
-        [matTooltip]="config.button.tooltip">
-        <!-- icon -->
-        @if (config.button.matIcon) {
-          <mat-icon>
-            {{ config.button.matIcon }}
-          </mat-icon>
-        } @else if (config.button.svgIcon) {
-          <mat-icon [svgIcon]="config.button.svgIcon"></mat-icon>
-        }
-        {{ config.button.label }}
-      </button>
+        [button]="config.button"
+        (buttonClick)="buttonClickEvent.emit()"></lf-button>
     }
   </div>
 }

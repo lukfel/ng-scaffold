@@ -28,6 +28,7 @@ import {
   ListItemSubtitleDirective,
   ListItemTitleDirective,
 } from '../../../directives';
+import { ButtonComponent } from '../button/button.component';
 import {
   ListConfig,
   ListHeader,
@@ -43,6 +44,7 @@ import { BreakpointService } from '../../../services';
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss'],
   imports: [
+    ButtonComponent,
     RouterModule,
     FormsModule,
     DragDropModule,

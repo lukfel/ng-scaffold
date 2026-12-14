@@ -6,24 +6,14 @@
   [accept]="accept()"
   (change)="selectFile($event)" />
 
-<button
-  mat-flat-button
-  class="lf-button"
-  type="button"
+<!-- @else if (svgIcon) {
+    <mat-icon [svgIcon]="svgIcon"></mat-icon>
+  } -->
+<lf-button
+  appearance="filled"
   [color]="color()"
   [disabled]="disabled()"
-  (click)="file.click()"
-  [matTooltip]="tooltip()">
-  <!-- icon -->
-  @if (matIcon()) {
-    <mat-icon>
-      {{ matIcon() }}
-    </mat-icon>
-  }
-  <!-- @else if (svgIcon) {
-      <mat-icon [svgIcon]="svgIcon"></mat-icon>
-    } -->
-  <!-- } -->
-  {{ label() }}
-  <!-- </span> -->
-</button>
+  [label]="label()"
+  [matIcon]="matIcon()"
+  [tooltip]="tooltip()"
+  (buttonClick)="file.click()"></lf-button>

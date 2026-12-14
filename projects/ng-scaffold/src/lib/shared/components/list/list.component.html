@@ -275,47 +275,14 @@
 <!-- button (template) -->
 <!-- The menu lives inside this template, so every button instantiation owns its own -->
 <ng-template #listButtonTemplate let-button="button" let-item="item" let-disabled="disabled">
-  @if (button.label) {
-    <button
-      mat-button
-      class="lf-list-item-button"
-      [class.disabled]="disabled"
-      [ngClass]="button.cssClass"
-      [disabled]="disabled"
-      [matTooltip]="button.tooltip"
-      [matMenuTriggerFor]="button.menuButtons?.length ? menu : null"
-      (click)="clickButton({ buttonId: button.id, item }, $event)">
-      <!-- icon -->
-      @if (button.matIcon) {
-        <mat-icon>
-          {{ button.matIcon }}
-        </mat-icon>
-      } @else if (button.svgIcon) {
-        <mat-icon [svgIcon]="button.svgIcon"></mat-icon>
-      }
-      {{ button.label }}
-    </button>
-  } @else {
-    <button
-      mat-icon-button
-      class="lf-list-item-icon"
-      [class.disabled]="disabled"
-      [ngClass]="button.cssClass"
-      [disabled]="disabled"
-      [matTooltip]="button.tooltip"
-      [aria-label]="button.id || button.tooltip"
-      [matMenuTriggerFor]="button.menuButtons?.length ? menu : null"
-      (click)="clickButton({ buttonId: button.id, item }, $event)">
-      <!-- icon -->
-      @if (button.matIcon) {
-        <mat-icon>
-          {{ button.matIcon }}
-        </mat-icon>
-      } @else if (button.svgIcon) {
-        <mat-icon [svgIcon]="button.svgIcon"></mat-icon>
-      }
-    </button>
-  }
+  <lf-button
+    [button]="button"
+    [cssClass]="
+      (button.label ? 'lf-list-item-button' : 'lf-list-item-icon') + (disabled ? ' disabled' : '')
+    "
+    [disabled]="disabled"
+    [menu]="button.menuButtons?.length ? menu : null"
+    (buttonClick)="clickButton({ buttonId: button.id, item }, $event)"></lf-button>
 
   <!-- menu -->
   <mat-menu #menu="matMenu" xPosition="before">

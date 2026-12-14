@@ -1,9 +1,4 @@
-.lf-button {
+// The wrapper passes its width on to the button
+lf-button {
   width: inherit;
-
-  .lf-button-content {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
 }

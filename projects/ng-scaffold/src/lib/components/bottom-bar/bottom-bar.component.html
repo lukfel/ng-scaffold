@@ -9,9 +9,7 @@
       [class.lf-bottom-bar-show-navbar]="!isMobile() && navbarEnabled()"
       [class.lf-bottom-bar-show-navbar-mobile]="isMobile() && navbarEnabled()">
       @if (config.closeButtonId) {
-        <button mat-icon-button (click)="closeClicked(config.closeButtonId)">
-          <mat-icon>close</mat-icon>
-        </button>
+        <lf-button matIcon="close" (buttonClick)="closeClicked(config.closeButtonId)"></lf-button>
       }
       @if (config.message) {
         <span class="ml-2">{{ config.message }}</span>
@@ -19,47 +17,13 @@
       @if (config.buttons) {
         <div class="lf-bottom-bar-buttons ml-4">
           @for (button of config.buttons; track button.id) {
-            <!-- label button -->
-            @if (button.label) {
-              <button
-                mat-button
-                class="lf-bottom-bar-button ml-2"
-                [ngClass]="button.cssClass"
-                [disabled]="button.disabled"
-                (click)="buttonClicked(button.id)"
-                [matTooltip]="button.tooltip">
-                <!-- icon -->
-                <!-- icon -->
-                @if (button.matIcon) {
-                  <mat-icon>
-                    {{ button.matIcon }}
-                  </mat-icon>
-                } @else if (button.svgIcon) {
-                  <mat-icon [svgIcon]="button.svgIcon"></mat-icon>
-                }
-                <!-- label -->
-                {{ button.label }}
-              </button>
-              <!-- icon button -->
-            } @else {
-              <button
-                mat-icon-button
-                color="accent"
-                class="lf-bottom-bar-button-icon ml-2"
-                [ngClass]="button.cssClass"
-                [disabled]="button.disabled"
-                (click)="buttonClicked(button.id)"
-                [matTooltip]="button.tooltip">
-                <!-- icon -->
-                @if (button.matIcon) {
-                  <mat-icon>
-                    {{ button.matIcon }}
-                  </mat-icon>
-                } @else if (button.svgIcon) {
-                  <mat-icon [svgIcon]="button.svgIcon"></mat-icon>
-                }
-              </button>
-            }
+            <lf-button
+              [button]="button"
+              [color]="button.label ? undefined : 'accent'"
+              [cssClass]="
+                (button.label ? 'lf-bottom-bar-button' : 'lf-bottom-bar-button-icon') + ' ml-2'
+              "
+              (buttonClick)="buttonClicked(button.id)"></lf-button>
           }
         </div>
       }

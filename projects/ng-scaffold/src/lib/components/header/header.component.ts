@@ -1,6 +1,5 @@
 import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
@@ -8,6 +7,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { RouterModule } from '@angular/router';
 import { HeaderConfig, MenuButton, ScaffoldLibraryConfig } from '../../models';
+import { ButtonComponent } from '../../shared/components/button/button.component';
 import { InputComponent } from '../../shared/components/input/input.component';
 
 @Component({
@@ -15,10 +15,10 @@ import { InputComponent } from '../../shared/components/input/input.component';
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
   imports: [
+    ButtonComponent,
     RouterModule,
     MatToolbarModule,
     MatMenuModule,
-    MatButtonModule,
     MatIconModule,
     MatProgressBarModule,
     MatTooltipModule,

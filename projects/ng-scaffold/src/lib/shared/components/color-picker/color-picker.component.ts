@@ -10,17 +10,15 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatTooltipModule } from '@angular/material/tooltip';
 import { ScaffoldLibraryConfig } from '../../../models';
 import { CONFIG } from '../../../scaffold.config';
+import { ButtonComponent } from '../button/button.component';
 
 @Component({
   selector: 'lf-color-picker',
   templateUrl: './color-picker.component.html',
   styleUrls: ['./color-picker.component.scss'],
-  imports: [FormsModule, MatButtonModule, MatIconModule, MatTooltipModule],
+  imports: [ButtonComponent, FormsModule],
 })
 export class ColorPickerComponent {
   public libraryConfig = inject<ScaffoldLibraryConfig>(CONFIG, { optional: true });

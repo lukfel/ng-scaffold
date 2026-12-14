@@ -44,7 +44,7 @@
     margin: 0 !important;
 
     // Its text action is as dense as the padding around it
-    .lf-notification-content .lf-notification-action {
+    .lf-notification-content ::ng-deep .lf-notification-action {
       --mat-button-text-container-height: 28px;
       --mat-button-text-horizontal-padding: 8px;
       --mat-button-text-label-text-tracking: normal;
@@ -155,7 +155,8 @@
       }
     }
 
-    .lf-notification-action {
+    // The buttons sit in lf-button's view, so the encapsulated selector would miss them
+    ::ng-deep .lf-notification-action {
       min-width: unset !important;
       flex-shrink: 0;
       margin: -8px 0 -8px 8px;
@@ -163,14 +164,14 @@
   }
 
   // Pulled into the padding, so a compact notification keeps its height
-  .lf-notification-close {
+  ::ng-deep .lf-notification-close {
     flex-shrink: 0;
     margin: -8px -8px -8px 0;
   }
 
   // Once the layout stacks, the action's negative top margin closes the gap under a projected body
   &.lf-mobile .lf-notification-content:has(.lf-notification-body:not(:empty)) {
-    .lf-notification-action {
+    ::ng-deep .lf-notification-action {
       margin-top: 4px;
     }
   }

@@ -1,16 +1,15 @@
 import { NgClass } from '@angular/common';
 import { Component, inject, input, output } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { MatTooltipModule } from '@angular/material/tooltip';
 import { PlaceholderConfig, ScaffoldLibraryConfig } from '../../../models';
 import { CONFIG } from '../../../scaffold.config';
+import { ButtonComponent } from '../button/button.component';
 
 @Component({
   selector: 'lf-placeholder',
   templateUrl: './placeholder.component.html',
   styleUrls: ['./placeholder.component.scss'],
-  imports: [MatButtonModule, MatIconModule, MatTooltipModule, NgClass],
+  imports: [ButtonComponent, MatIconModule, NgClass],
 })
 export class PlaceholderComponent {
   public libraryConfig = inject<ScaffoldLibraryConfig>(CONFIG, { optional: true });

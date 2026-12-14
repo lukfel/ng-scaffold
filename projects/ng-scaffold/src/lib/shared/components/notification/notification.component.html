@@ -56,43 +56,27 @@
         </span>
 
         @if (config.button; as button) {
-          <button
-            [matButton]="config.compact ? 'text' : 'filled'"
-            class="lf-notification-action"
-            type="button"
-            [class.align-self-end]="isMobile()"
-            [ngClass]="button.cssClass"
+          <lf-button
+            [button]="button"
+            [appearance]="config.compact ? 'text' : 'filled'"
+            [cssClass]="
+              isMobile() ? 'lf-notification-action align-self-end' : 'lf-notification-action'
+            "
             [color]="config.color ?? 'primary'"
-            [disabled]="button.disabled || config.loading"
-            [matTooltip]="button.tooltip"
-            (click)="buttonClickEvent.emit()">
-            <!-- icon -->
-            @if (button.matIcon) {
-              <mat-icon>{{ button.matIcon }}</mat-icon>
-            } @else if (button.svgIcon) {
-              <mat-icon [svgIcon]="button.svgIcon"></mat-icon>
-            }
-            {{ button.label }}
-          </button>
+            [disabled]="!!button.disabled || !!config.loading"
+            (buttonClick)="buttonClickEvent.emit()"></lf-button>
         }
       </div>
 
       @if (config.closeButton; as closeButton) {
-        <button
-          mat-icon-button
-          class="lf-notification-close"
-          type="button"
-          [ngClass]="closeButton.cssClass"
-          [disabled]="closeButton.disabled"
-          [matTooltip]="closeButton.tooltip"
-          [attr.aria-label]="closeButton.tooltip || closeButton.id"
-          (click)="closeClickEvent.emit()">
-          @if (closeButton.svgIcon) {
-            <mat-icon [svgIcon]="closeButton.svgIcon"></mat-icon>
-          } @else {
-            <mat-icon>{{ closeButton.matIcon ?? 'close' }}</mat-icon>
-          }
-        </button>
+        <!-- Always an icon button; an empty matIcon lets a set svgIcon win -->
+        <lf-button
+          cssClass="lf-notification-close"
+          label=""
+          [button]="closeButton"
+          [matIcon]="closeButton.svgIcon ? '' : (closeButton.matIcon ?? 'close')"
+          [ariaLabel]="closeButton.tooltip || closeButton.id"
+          (buttonClick)="closeClickEvent.emit()"></lf-button>
       }
     </div>
   </div>

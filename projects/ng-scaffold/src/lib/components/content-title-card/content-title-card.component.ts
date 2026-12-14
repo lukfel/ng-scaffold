@@ -1,15 +1,14 @@
 import { NgClass } from '@angular/common';
 import { Component, input, output } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { MatIconModule } from '@angular/material/icon';
 import { ContentTitleCardConfig, ScaffoldLibraryConfig } from '../../models';
+import { ButtonComponent } from '../../shared/components/button/button.component';
 
 @Component({
   selector: 'lf-content-title-card',
   templateUrl: './content-title-card.component.html',
   styleUrls: ['./content-title-card.component.scss'],
-  imports: [MatCardModule, MatButtonModule, MatIconModule, NgClass],
+  imports: [ButtonComponent, MatCardModule, NgClass],
 })
 export class ContentTitleCardComponent {
   public readonly libraryConfig = input<ScaffoldLibraryConfig | null>(null);
