@@ -1,0 +1,1 @@
+import {F}from'./chunk-nXIkLiiX.js';import'./main-IBRD4KSK.js';var n=[{path:"",component:F}];export{n as NOT_FOUND_ROUTES};
