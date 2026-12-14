@@ -72,14 +72,20 @@ export class ButtonComponent {
   public readonly classes = computed<string>(() =>
     [this.cssClass(), this.button()?.cssClass].filter(Boolean).join(' '),
   );
-  public readonly iconOnly = computed<boolean>(() => !this.buttonLabel() && !this.buttonSubLabel());
+  public readonly hasLabel = computed<boolean>(
+    () => !!this.buttonLabel() || !!this.buttonSubLabel(),
+  );
+  // Only a text button turns round; a filled or outlined one keeps its shape without a label
+  public readonly iconOnly = computed<boolean>(
+    () => !this.hasLabel() && this.appearance() === 'text',
+  );
   public readonly buttonAriaLabel = computed<string | null>(
     () =>
       this.ariaLabel() || this.buttonLabel() || this.button()?.id || this.buttonTooltip() || null,
   );
   // A text button has no outline or fill, so there is nothing to split
   public readonly isSplit = computed<boolean>(
-    () => !!this.secondaryMenu() && !this.iconOnly() && this.appearance() !== 'text',
+    () => !!this.secondaryMenu() && this.appearance() !== 'text',
   );
 
   public click(event: MouseEvent): void {

@@ -48,6 +48,7 @@
       [matButton]="appearance()"
       [ngClass]="classes()"
       [class.lf-button-flex]="isSplit()"
+      [class.lf-button-no-label]="!hasLabel()"
       [color]="color()"
       [type]="type()"
       [attr.form]="form() ?? null"

@@ -38,6 +38,15 @@ describe('ButtonComponent', () => {
     expect(button().textContent).toContain('close');
   });
 
+  it('should keep a filled or outlined button without a label in its shape', () => {
+    fixture.componentRef.setInput('matIcon', 'share');
+    fixture.componentRef.setInput('appearance', 'outlined');
+    fixture.detectChanges();
+
+    expect(button().classList).toContain('mat-mdc-outlined-button');
+    expect(button().classList).toContain('lf-button-no-label');
+  });
+
   it('should render a label button with the given appearance', () => {
     fixture.componentRef.setInput('label', 'Save');
     fixture.componentRef.setInput('appearance', 'filled');

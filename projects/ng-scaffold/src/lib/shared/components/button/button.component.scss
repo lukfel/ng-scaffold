@@ -8,6 +8,16 @@
   width: inherit;
 }
 
+// Without a label the icon is the whole content, so Material's label gap goes
+.lf-button-no-label {
+  min-width: 0;
+
+  > .mat-icon,
+  > .lf-button-spinner {
+    margin: 0;
+  }
+}
+
 // The spinner sits on any fill, so it takes the label colour
 .lf-button-spinner {
   --mat-progress-spinner-active-indicator-color: currentColor;
