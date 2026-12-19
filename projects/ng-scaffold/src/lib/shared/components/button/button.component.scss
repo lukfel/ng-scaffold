@@ -6,15 +6,25 @@
 // A width set on the host (e.g. w-100) reaches the button; an icon button keeps its fixed size
 .lf-button:not(.mat-mdc-icon-button) {
   width: inherit;
-}
+  min-width: unset;
 
-// Without a label the icon is the whole content, so Material's label gap goes
-.lf-button-no-label {
-  min-width: 0;
-
+  // The spinner takes the icon's size and place, so the label does not move while loading
   > .mat-icon,
   > .lf-button-spinner {
-    margin: 0;
+    width: 21px;
+    height: 21px;
+    font-size: 21px;
+    margin-inline: -4px 8px;
+  }
+
+  > .mat-icon[iconPositionEnd] {
+    margin-inline: 8px -4px;
+  }
+
+  // Without a label the icon is pulled into the padding, which keeps a labelled button's width
+  &.lf-button-no-label > .mat-icon,
+  &.lf-button-no-label > .lf-button-spinner {
+    margin-inline: -2px;
   }
 }
 
@@ -32,8 +42,9 @@
 }
 
 .lf-button-sublabel {
-  font-size: 0.75em;
-  font-weight: normal;
+  padding-left: 1px;
+  font-size: 12px;
+  font-weight: 400;
   opacity: 0.75;
 }
 

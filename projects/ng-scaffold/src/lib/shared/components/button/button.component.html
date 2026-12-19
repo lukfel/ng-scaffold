@@ -61,7 +61,7 @@
       (click)="click($event)">
       <!-- A single root per branch, so Material still projects it into its icon slot -->
       @if (loading()) {
-        <mat-spinner matButtonIcon class="lf-button-spinner" [diameter]="18"></mat-spinner>
+        <mat-spinner matButtonIcon class="lf-button-spinner" [diameter]="21"></mat-spinner>
       } @else if (buttonMatIcon()) {
         <mat-icon>{{ buttonMatIcon() }}</mat-icon>
       } @else if (buttonSvgIcon()) {
