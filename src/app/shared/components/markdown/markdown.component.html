@@ -7,11 +7,14 @@
   }
 </mat-dialog-content>
 <mat-dialog-actions class="lf-dialog-actions" align="end">
-  <button mat-button mat-dialog-close>Close</button>
+  <lf-button label="Close" mat-dialog-close></lf-button>
   @if (data.showCopy) {
-    <button mat-flat-button color="primary" class="ml-4" (click)="copy()">
-      <mat-icon>content_copy</mat-icon>
-      Copy
-    </button>
+    <lf-button
+      appearance="filled"
+      color="primary"
+      matIcon="content_copy"
+      cssClass="ml-4"
+      label="Copy"
+      (buttonClick)="copy()"></lf-button>
   }
 </mat-dialog-actions>

@@ -9,10 +9,12 @@
     <a class="lf-link" [routerLink]="['/documentation']">Documentation</a>
     .
   </p>
-  <button mat-flat-button color="accent" (click)="copyConfig()">
-    <mat-icon>content_copy</mat-icon>
-    Copy current config
-  </button>
+  <lf-button
+    appearance="filled"
+    color="accent"
+    matIcon="content_copy"
+    label="Copy current config"
+    (buttonClick)="copyConfig()"></lf-button>
   <mat-divider></mat-divider>
 
   <!-- Themes -->
@@ -195,9 +197,11 @@
                   isNavButton: false,
                 }"></ng-container>
             }
-            <button mat-flat-button color="accent" (click)="addHeaderButton(false)">
-              Add button
-            </button>
+            <lf-button
+              appearance="filled"
+              color="accent"
+              label="Add button"
+              (buttonClick)="addHeaderButton(false)"></lf-button>
           </ng-template>
         </mat-expansion-panel>
 
@@ -303,7 +307,11 @@
                   isNavButton: true,
                 }"></ng-container>
       }
-      <button mat-flat-button color="accent" (click)="addNavButton()">Add button</button>
+      <lf-button
+        appearance="filled"
+        color="accent"
+        label="Add button"
+        (buttonClick)="addNavButton()"></lf-button>
     </ng-template>
   </mat-expansion-panel>
   }
@@ -350,12 +358,17 @@
     <code>scaffoldService.drawerPortal</code>
     .
   </p>
-  <button mat-flat-button color="accent" class="mr-2" (click)="updateDrawerContent(true)">
-    Navigation
-  </button>
-  <button mat-flat-button color="primary" (click)="updateDrawerContent(false)">
-    Not found
-  </button>
+  <lf-button
+    appearance="filled"
+    color="accent"
+    cssClass="mr-2"
+    label="Navigation"
+    (buttonClick)="updateDrawerContent(true)"></lf-button>
+  <lf-button
+    appearance="filled"
+    color="primary"
+    label="Not found"
+    (buttonClick)="updateDrawerContent(false)"></lf-button>
   }
   <mat-divider></mat-divider>
   }
@@ -400,7 +413,11 @@
                   navigationLink: navigationLink,
                 }"></ng-container>
       }
-      <button mat-flat-button color="accent" (click)="addFooterLink()">Add link</button>
+      <lf-button
+        appearance="filled"
+        color="accent"
+        label="Add link"
+        (buttonClick)="addFooterLink()"></lf-button>
     </ng-template>
   </mat-expansion-panel>
   }
@@ -559,10 +576,11 @@
             updateHeaderButton(menuButton, isLeftButton, isNavButton, 'tooltip', $event)
           " />
     </mat-form-field>
-    <button mat-icon-button color="warn" (click)="removeHeaderButton(menuButton, isLeftButton, isNavButton)"
-      matTooltip="Remove button">
-      <mat-icon>delete</mat-icon>
-    </button>
+    <lf-button
+      matIcon="delete"
+      color="warn"
+      tooltip="Remove button"
+      (buttonClick)="removeHeaderButton(menuButton, isLeftButton, isNavButton)"></lf-button>
   </div>
   }
 </ng-template>
@@ -592,9 +610,11 @@
       External Tab
     </mat-slide-toggle>
     <!-- </p> -->
-    <button mat-icon-button color="warn" (click)="removeFooterLink(navigationLink)" matTooltip="Remove link">
-      <mat-icon>delete</mat-icon>
-    </button>
+    <lf-button
+      matIcon="delete"
+      color="warn"
+      tooltip="Remove link"
+      (buttonClick)="removeFooterLink(navigationLink)"></lf-button>
   </div>
   }
 </ng-template>

@@ -2,7 +2,6 @@ import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatExpansionModule } from '@angular/material/expansion';
@@ -15,6 +14,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { RouterModule } from '@angular/router';
 import {
   BottomBarConfig,
+  ButtonComponent,
   ContentTitleCardConfig,
   DialogService,
   DrawerConfig,
@@ -61,7 +61,6 @@ interface ThemeOption {
     MatInputModule,
     MatRadioModule,
     MatSelectModule,
-    MatButtonModule,
     MatCheckboxModule,
     MatSlideToggleModule,
     MatIconModule,
@@ -69,6 +68,7 @@ interface ThemeOption {
     NgClass,
     NgTemplateOutlet,
     FloatingButtonAnchorDirective,
+    ButtonComponent,
   ],
 })
 export class StartComponent {

@@ -1,9 +1,7 @@
 import { Clipboard } from '@angular/cdk/clipboard';
 import { Component, inject } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
-import { MatIconModule } from '@angular/material/icon';
-import { SnackbarService } from '@lukfel/ng-scaffold';
+import { ButtonComponent, SnackbarService } from '@lukfel/ng-scaffold';
 import { MarkdownComponent as ExternalMarkdownComponent } from 'ngx-markdown';
 
 export interface MarkdownDialogData {
@@ -17,7 +15,7 @@ export interface MarkdownDialogData {
   selector: 'app-markdown',
   templateUrl: './markdown.component.html',
   styleUrl: './markdown.component.scss',
-  imports: [MatDialogModule, MatButtonModule, MatIconModule, ExternalMarkdownComponent],
+  imports: [MatDialogModule, ButtonComponent, ExternalMarkdownComponent],
 })
 export class MarkdownComponent {
   public data = inject<MarkdownDialogData>(MAT_DIALOG_DATA, { optional: true }) ?? {};
